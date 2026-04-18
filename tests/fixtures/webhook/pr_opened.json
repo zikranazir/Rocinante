@@ -1,0 +1,30 @@
+{
+  "action": "opened",
+  "number": 42,
+  "pull_request": {
+    "id": 1000000001,
+    "number": 42,
+    "state": "open",
+    "title": "Add pagination to /users",
+    "body": "Closes #17",
+    "user": {"login": "octocat", "id": 583231},
+    "head": {
+      "ref": "feat/pagination",
+      "sha": "c0ffee000000000000000000000000000000c0de",
+      "repo": {"name": "widgets", "full_name": "acme/widgets"}
+    },
+    "base": {
+      "ref": "main",
+      "sha": "aa11bb22cc33dd44ee55ff66aa77bb88cc99dd00",
+      "repo": {"name": "widgets", "full_name": "acme/widgets"}
+    }
+  },
+  "repository": {
+    "id": 42424242,
+    "name": "widgets",
+    "full_name": "acme/widgets",
+    "private": false
+  },
+  "sender": {"login": "octocat", "id": 583231},
+  "installation": {"id": 777777}
+}

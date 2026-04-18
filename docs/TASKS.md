@@ -48,13 +48,13 @@ Update setelah flip status.
 | Phase | Total | Done | Doing | Todo | Blocked |
 |---|---:|---:|---:|---:|---:|
 | 0 Setup | 8 | 3 | 0 | 5 | 0 |
-| 1 MVP Review | 14 | 2 | 0 | 12 | 0 |
+| 1 MVP Review | 14 | 3 | 0 | 11 | 0 |
 | 2 Conversational | 7 | 0 | 0 | 7 | 0 |
 | 3 Incremental | 8 | 0 | 0 | 8 | 0 |
 | 4 Hardening | 10 | 0 | 0 | 10 | 0 |
 | 5 Polish | 7 | 0 | 0 | 7 | 0 |
 | X Cross-cutting | 6 | 0 | 0 | 6 | 0 |
-| **Total** | **60** | **5** | **0** | **55** | **0** |
+| **Total** | **60** | **6** | **0** | **54** | **0** |
 
 (Note: P1-11 dijadikan bagian P1-8. Total jadi 60 task.)
 
@@ -361,7 +361,7 @@ gh run list -R $TEST_REPO --workflow=review.yml --limit 1
 
 ### P1-2 · Event router
 
-- **status**: todo · **phase**: 1 · **est**: 1.5h
+- **status**: done · **phase**: 1 · **est**: 1.5h
 - **deps**: [P1-1] · **blocks**: [P1-5, P2-1]
 - **plan_ref**: §3.2
 
@@ -388,7 +388,7 @@ gh run list -R $TEST_REPO --workflow=review.yml --limit 1
 - DO NOT blok response loop dengan kerja berat di handler — selalu offload ke task.
 - DO NOT raise exception ke caller webhook; log + swallow dengan correlation_id.
 
-**completed_on**: · **notes**:
+**completed_on**: 2026-04-18 · **notes**: `build_webhook_router(verifier)` returns an APIRouter with POST `/webhook`. Route verifies HMAC, parses JSON, resolves handler for (event, action), and fires `dispatch` on a detached asyncio task (strong ref held in `_BACKGROUND_TASKS` set, self-clearing on done). Returns 202 with correlation_id (X-GitHub-Delivery falls back to uuid4). Handler stubs `on_pr_opened`/`on_pr_synchronize`/`on_issue_comment`/`on_pr_review_comment` log with structlog and the `gh_event` key to avoid collision with structlog's reserved `event`. Latency test proves ack returns <1s even when handler sleeps 2s. 10 unit tests cover routing table, unknown-event noop, exception swallowing, and the three HTTP paths (202 / 400 missing-header / 400 non-JSON).
 
 ---
 
