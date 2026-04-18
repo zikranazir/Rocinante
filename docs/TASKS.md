@@ -48,13 +48,13 @@ Update setelah flip status.
 | Phase | Total | Done | Doing | Todo | Blocked |
 |---|---:|---:|---:|---:|---:|
 | 0 Setup | 8 | 2 | 0 | 6 | 0 |
-| 1 MVP Review | 14 | 0 | 0 | 14 | 0 |
+| 1 MVP Review | 14 | 1 | 0 | 13 | 0 |
 | 2 Conversational | 7 | 0 | 0 | 7 | 0 |
 | 3 Incremental | 8 | 0 | 0 | 8 | 0 |
 | 4 Hardening | 10 | 0 | 0 | 10 | 0 |
 | 5 Polish | 7 | 0 | 0 | 7 | 0 |
 | X Cross-cutting | 6 | 0 | 0 | 6 | 0 |
-| **Total** | **60** | **2** | **0** | **58** | **0** |
+| **Total** | **60** | **3** | **0** | **57** | **0** |
 
 (Note: P1-11 dijadikan bagian P1-8. Total jadi 60 task.)
 
@@ -591,7 +591,7 @@ gh run list -R $TEST_REPO --workflow=review.yml --limit 1
 
 ### P1-9 · Prompt `draft.md` v1
 
-- **status**: todo · **phase**: 1 · **est**: 2h (+ ongoing tuning)
+- **status**: done · **phase**: 1 · **est**: 2h (+ ongoing tuning)
 - **deps**: [] · **blocks**: [P1-8]
 - **plan_ref**: §7
 
@@ -617,7 +617,7 @@ gh run list -R $TEST_REPO --workflow=review.yml --limit 1
 - DO NOT taruh secret/API key contoh di prompt (bisa leak ke log training hypothetical).
 - DO NOT encode rules terlalu rigid — biarkan agent punya judgment confidence.
 
-**completed_on**: · **notes**:
+**completed_on**: 2026-04-18 · **notes**: Prompt embeds the 7 PLAN.md §7 rules + 5 negative examples + strict JSON schema. Loader splits on `# User` marker, substitutes `{{field}}` placeholders via `string.Template`. Pydantic `ReviewDraft` / `Finding` / enums shipped alongside prompt (single source of truth for contract; P1-8 imports them). 3 fixture cases (real bug, style-only silence, scope mismatch) + 12 unit tests green. Integration golden test deferred — needs `ANTHROPIC_API_KEY`, lands in P1-8 acceptance.
 
 ---
 
