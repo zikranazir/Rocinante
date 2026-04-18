@@ -47,14 +47,14 @@ Update setelah flip status.
 
 | Phase | Total | Done | Doing | Todo | Blocked |
 |---|---:|---:|---:|---:|---:|
-| 0 Setup | 8 | 2 | 0 | 6 | 0 |
+| 0 Setup | 8 | 3 | 0 | 5 | 0 |
 | 1 MVP Review | 14 | 1 | 0 | 13 | 0 |
 | 2 Conversational | 7 | 0 | 0 | 7 | 0 |
 | 3 Incremental | 8 | 0 | 0 | 8 | 0 |
 | 4 Hardening | 10 | 0 | 0 | 10 | 0 |
 | 5 Polish | 7 | 0 | 0 | 7 | 0 |
 | X Cross-cutting | 6 | 0 | 0 | 6 | 0 |
-| **Total** | **60** | **3** | **0** | **57** | **0** |
+| **Total** | **60** | **4** | **0** | **56** | **0** |
 
 (Note: P1-11 dijadikan bagian P1-8. Total jadi 60 task.)
 
@@ -264,7 +264,7 @@ docker compose -f infra/docker-compose.yml up -d postgres && sleep 3 && \
 
 ### P0-7 · GitHub Actions reusable workflow skeleton
 
-- **status**: todo · **phase**: 0 · **est**: 1.5h
+- **status**: done · **phase**: 0 · **est**: 1.5h
 - **deps**: [P0-1, P0-4] · **blocks**: [P1-5, P1-7]
 - **plan_ref**: §2
 
@@ -292,7 +292,7 @@ gh run list -R $TEST_REPO --workflow=review.yml --limit 1
 - DO NOT grant `contents: write` atau `checks: write` kecuali diperlukan.
 - DO NOT log full installation token.
 
-**completed_on**: · **notes**:
+**completed_on**: 2026-04-18 · **notes**: Template lives in this repo at `.github/workflows/review.yml` — operator copies it (or P5-7 onboarding CLI installs it) into each target repo. Skeleton stub echoes pr_number/head_sha, sleeps 5s, redacts `installation_id` from logs; real agent invocation lands in P1-7. Permissions are the minimum set (contents:read, pull-requests:write, issues:read). Concurrency group keyed on pr_number cancels outdated runs on force-push. YAML structure validated with a local pyyaml check; `gh workflow run` verify is deferred until the workflow is copied into `$TEST_REPO` (user-owned).
 
 ---
 

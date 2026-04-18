@@ -5,9 +5,9 @@ AI code review agent for GitHub PRs. LangGraph state machine + Claude (Haiku cla
 
 ## Status
 
-Phase 0 (setup) in progress · 3 / 60 tasks done · ~119h total estimate. First usable review: end of Phase 1.
+Phase 0 (setup) in progress · 4 / 60 tasks done · ~119h total estimate. First usable review: end of Phase 1.
 
-- [ ] **Phase 0 · Setup** — 2 / 8 tasks · 9 pts
+- [ ] **Phase 0 · Setup** — 3 / 8 tasks · 9 pts
 - [ ] **Phase 1 · MVP Review** — 1 / 14 tasks · 29 pts
 - [ ] **Phase 2 · Conversational** — 0 / 7 tasks · 12 pts
 - [ ] **Phase 3 · Incremental + Resolve** — 0 / 8 tasks · 18 pts
