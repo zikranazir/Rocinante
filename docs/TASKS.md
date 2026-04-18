@@ -48,13 +48,13 @@ Update setelah flip status.
 | Phase | Total | Done | Doing | Todo | Blocked |
 |---|---:|---:|---:|---:|---:|
 | 0 Setup | 8 | 3 | 0 | 5 | 0 |
-| 1 MVP Review | 14 | 3 | 0 | 11 | 0 |
+| 1 MVP Review | 14 | 4 | 0 | 10 | 0 |
 | 2 Conversational | 7 | 0 | 0 | 7 | 0 |
 | 3 Incremental | 8 | 0 | 0 | 8 | 0 |
 | 4 Hardening | 10 | 0 | 0 | 10 | 0 |
 | 5 Polish | 7 | 0 | 0 | 7 | 0 |
 | X Cross-cutting | 6 | 0 | 0 | 6 | 0 |
-| **Total** | **60** | **6** | **0** | **54** | **0** |
+| **Total** | **60** | **7** | **0** | **53** | **0** |
 
 (Note: P1-11 dijadikan bagian P1-8. Total jadi 60 task.)
 
@@ -486,7 +486,7 @@ gh run list -R $TEST_REPO --workflow=review.yml --limit 1
 
 ### P1-6 · State models (SQLAlchemy)
 
-- **status**: todo · **phase**: 1 · **est**: 2h
+- **status**: done · **phase**: 1 · **est**: 2h
 - **deps**: [P0-5] · **blocks**: [P1-14, P2-7, P3-1]
 - **plan_ref**: §3.8
 
@@ -514,7 +514,7 @@ gh run list -R $TEST_REPO --workflow=review.yml --limit 1
 - DO NOT pakai sync session; strictly async.
 - DO NOT tanam business logic di model; taruh di repository atau service.
 
-**completed_on**: · **notes**:
+**completed_on**: 2026-04-18 · **notes**: Shipped ahead of P0-5 at user's request ("do code first"). `packages/state/models.py` defines the five PLAN.md §3.8 tables via SQLAlchemy 2.0 `DeclarativeBase` + `Mapped` typing. Primary keys use `BigInteger().with_variant(Integer, "sqlite")` so the same metadata serves Postgres (prod, asyncpg) and SQLite in-memory (tests, aiosqlite). Unique `(repo_full_name, pr_number)` + FK indexes per PLAN. `session.py` exposes `make_engine` / `make_sessionmaker` / `session_dependency` — no globals. `repositories.py` implements one class per aggregate (`InstallationRepo`, `PullRequestRepo`, `ReviewThreadRepo`, `ReviewRunRepo`, `AgentMentionRepo`) flushing but not committing (caller owns the boundary). Hand-written initial Alembic migration at `infra/migrations/versions/202604180001_initial_schema.py` — `alembic upgrade head` verify step is deferred to P0-5 when `alembic.ini`/`env.py` land. Added `aiosqlite` dev dep and switched to `SQLAlchemy[asyncio]` for `greenlet`. 9 repo CRUD tests green (41 total).
 
 ---
 
