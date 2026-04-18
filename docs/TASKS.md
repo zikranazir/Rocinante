@@ -48,13 +48,13 @@ Update setelah flip status.
 | Phase | Total | Done | Doing | Todo | Blocked |
 |---|---:|---:|---:|---:|---:|
 | 0 Setup | 8 | 3 | 0 | 5 | 0 |
-| 1 MVP Review | 14 | 1 | 0 | 13 | 0 |
+| 1 MVP Review | 14 | 2 | 0 | 12 | 0 |
 | 2 Conversational | 7 | 0 | 0 | 7 | 0 |
 | 3 Incremental | 8 | 0 | 0 | 8 | 0 |
 | 4 Hardening | 10 | 0 | 0 | 10 | 0 |
 | 5 Polish | 7 | 0 | 0 | 7 | 0 |
 | X Cross-cutting | 6 | 0 | 0 | 6 | 0 |
-| **Total** | **60** | **4** | **0** | **56** | **0** |
+| **Total** | **60** | **5** | **0** | **55** | **0** |
 
 (Note: P1-11 dijadikan bagian P1-8. Total jadi 60 task.)
 
@@ -332,7 +332,7 @@ gh run list -R $TEST_REPO --workflow=review.yml --limit 1
 
 ### P1-1 · Webhook HMAC verification
 
-- **status**: todo · **phase**: 1 · **est**: 1h
+- **status**: done · **phase**: 1 · **est**: 1h
 - **deps**: [P0-4, P0-8] · **blocks**: [P1-2]
 - **plan_ref**: §3.2
 
@@ -355,7 +355,7 @@ gh run list -R $TEST_REPO --workflow=review.yml --limit 1
 - DO NOT pakai `==` untuk compare signature (timing attack); wajib `hmac.compare_digest`.
 - DO NOT skip verification kalau secret kosong — raise error di startup.
 
-**completed_on**: · **notes**:
+**completed_on**: 2026-04-18 · **notes**: `verify_signature` is pure, timing-safe, and tolerates missing/wrong-prefix headers. `WebhookVerifier` is a FastAPI dependency that raises `RuntimeError` at construction when the secret is empty (fail-closed), returns 400 on missing header, 401 on invalid signature, and hands the raw body through to the handler so the route can re-parse without double-reading the stream. 10 unit tests cover valid/tampered/missing/wrong-prefix/empty-secret + the three HTTP paths (200/400/401). P0-8 (VPS secret wiring) still pending — runtime `GH_WEBHOOK_SECRET` injection happens in P1-2 config loader.
 
 ---
 
