@@ -138,9 +138,7 @@ async def test_review_run_lifecycle_records_cost(session: AsyncSession) -> None:
     runs = ReviewRunRepo(session)
 
     start = datetime(2026, 4, 18, 10, 0, tzinfo=UTC)
-    run = await runs.start(
-        pr_id=pr.id, head_sha="sha-1", model="claude-sonnet-4-6", when=start
-    )
+    run = await runs.start(pr_id=pr.id, head_sha="sha-1", model="claude-sonnet-4-6", when=start)
     assert run.status == "running"
 
     end = datetime(2026, 4, 18, 10, 1, tzinfo=UTC)

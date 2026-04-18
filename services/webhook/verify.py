@@ -59,9 +59,7 @@ class WebhookVerifier:
         if not secret:
             # Fail-closed: a misconfigured secret must stop the process, not
             # silently accept unverified payloads.
-            raise RuntimeError(
-                "WebhookVerifier requires a non-empty secret; refusing to start."
-            )
+            raise RuntimeError("WebhookVerifier requires a non-empty secret; refusing to start.")
         self._secret = secret
 
     async def __call__(self, request: Request) -> bytes:

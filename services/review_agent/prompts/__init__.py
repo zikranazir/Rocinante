@@ -73,9 +73,7 @@ class Finding(BaseModel):
 
     @field_validator("end_line")
     @classmethod
-    def _end_not_before_start(
-        cls, v: NonNegativeInt | None, info: object
-    ) -> NonNegativeInt | None:
+    def _end_not_before_start(cls, v: NonNegativeInt | None, info: object) -> NonNegativeInt | None:
         # info is a ValidationInfo at runtime; typed as object to keep mypy happy
         # without importing pydantic internals.
         data = getattr(info, "data", None)

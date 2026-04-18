@@ -57,8 +57,7 @@ def test_resolve_handler_known_routes() -> None:
     assert resolve_handler("pull_request", "synchronize") is router_mod.on_pr_synchronize
     assert resolve_handler("issue_comment", "created") is router_mod.on_issue_comment
     assert (
-        resolve_handler("pull_request_review_comment", "created")
-        is router_mod.on_pr_review_comment
+        resolve_handler("pull_request_review_comment", "created") is router_mod.on_pr_review_comment
     )
 
 

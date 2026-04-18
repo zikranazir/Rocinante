@@ -66,9 +66,7 @@ class PullRequestRepo:
         await self._s.flush()
         return pr
 
-    async def find_by_repo_pr(
-        self, repo_full_name: str, pr_number: int
-    ) -> PullRequest | None:
+    async def find_by_repo_pr(self, repo_full_name: str, pr_number: int) -> PullRequest | None:
         stmt = select(PullRequest).where(
             PullRequest.repo_full_name == repo_full_name,
             PullRequest.pr_number == pr_number,
@@ -132,9 +130,7 @@ class ReviewRunRepo:
     def __init__(self, session: AsyncSession) -> None:
         self._s = session
 
-    async def start(
-        self, *, pr_id: int, head_sha: str, model: str, when: datetime
-    ) -> ReviewRun:
+    async def start(self, *, pr_id: int, head_sha: str, model: str, when: datetime) -> ReviewRun:
         run = ReviewRun(
             pr_id=pr_id,
             head_sha=head_sha,
