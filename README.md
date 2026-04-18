@@ -1,16 +1,21 @@
-# review-agent
+# ROCINANTE - CODE REVIEW AGENT
 
 AI code review agent for GitHub PRs. LangGraph state machine + Claude (Haiku classifier / Sonnet review / Opus escalation), deployed as a hybrid GitHub App (webhook receiver on VPS) + GitHub Actions worker.
 
-See:
-
-- **[PLAN.md](PLAN.md)** — architectural design (components, model routing, security model).
-- **[task.md](task.md)** — execution SSoT. Single source of truth for what to build next.
-- **[CLAUDE.md](CLAUDE.md)** — guidance for Claude Code sessions working in this repo.
 
 ## Status
 
-Phase 0 (setup) in progress. First usable review target: end of Phase 1 (~30h focused work).
+Phase 0 (setup) in progress · 2 / 60 tasks done · ~119h total estimate. First usable review: end of Phase 1.
+
+- [ ] **Phase 0 · Setup** — 2 / 8 tasks · 9 pts
+- [ ] **Phase 1 · MVP Review** — 0 / 14 tasks · 29 pts
+- [ ] **Phase 2 · Conversational** — 0 / 7 tasks · 12 pts
+- [ ] **Phase 3 · Incremental + Resolve** — 0 / 8 tasks · 18 pts
+- [ ] **Phase 4 · Hardening** — 0 / 10 tasks · 18 pts
+- [ ] **Phase 5 · Polish** — 0 / 7 tasks · 20 pts
+- [ ] **Cross-cutting (X)** — 0 / 6 tasks · 13 pts
+
+1 story point = 1 hour of focused work. Per-task status lives in [`docs/TASKS.md`](docs/TASKS.md).
 
 ## Stack
 

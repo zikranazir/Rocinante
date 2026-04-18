@@ -47,14 +47,14 @@ Update setelah flip status.
 
 | Phase | Total | Done | Doing | Todo | Blocked |
 |---|---:|---:|---:|---:|---:|
-| 0 Setup | 8 | 1 | 0 | 7 | 0 |
+| 0 Setup | 8 | 2 | 0 | 6 | 0 |
 | 1 MVP Review | 14 | 0 | 0 | 14 | 0 |
 | 2 Conversational | 7 | 0 | 0 | 7 | 0 |
 | 3 Incremental | 8 | 0 | 0 | 8 | 0 |
 | 4 Hardening | 10 | 0 | 0 | 10 | 0 |
 | 5 Polish | 7 | 0 | 0 | 7 | 0 |
 | X Cross-cutting | 6 | 0 | 0 | 6 | 0 |
-| **Total** | **60** | **1** | **0** | **59** | **0** |
+| **Total** | **60** | **2** | **0** | **58** | **0** |
 
 (Note: P1-11 dijadikan bagian P1-8. Total jadi 60 task.)
 
@@ -150,7 +150,7 @@ Update setelah flip status.
 
 ### P0-4 · Bootstrap repo Python
 
-- **status**: todo · **phase**: 0 · **est**: 1.5h
+- **status**: done · **phase**: 0 · **est**: 1.5h
 - **deps**: [] · **blocks**: [P0-5, P0-6, P1-1, banyak]
 - **plan_ref**: §6
 
@@ -189,7 +189,7 @@ cd $REPO && uv sync && uv run ruff check . && uv run mypy packages services && u
 - DO NOT pin versi liar — pakai `>=X.Y,<Z` untuk major versions.
 - DO NOT tambah deps yang tidak dipakai. Setiap dep wajib beralasan.
 
-**completed_on**: · **notes**:
+**completed_on**: 2026-04-18 · **notes**: Scaffolding was pre-staged; verify command green (uv sync, ruff, mypy strict, pytest no-tests-ran). pre-commit all-files passes after one trailing-whitespace auto-fix on docs/TASKS.md.
 
 ---
 
@@ -652,7 +652,7 @@ gh run list -R $TEST_REPO --workflow=review.yml --limit 1
 
 ---
 
-### ~~P1-11 · Exploration tools~~ 
+### ~~P1-11 · Exploration tools~~
 
 Digabung ke P1-8. Skip.
 
